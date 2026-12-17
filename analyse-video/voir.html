@@ -34,7 +34,7 @@
 (async function () {
   const C = await CLUB.pret, $ = (s) => document.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const mmss = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
+  const mmss = (t) => { const h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, s2 = String(Math.floor(t % 60)).padStart(2, "0"); return h ? `${h}:${String(m).padStart(2, "0")}:${s2}` : `${m}:${s2}`; };
   const x = C.envoi(new URLSearchParams(location.search).get("e") || "");
   if (!x) { $("#contenu").innerHTML = '<p class="vide">Cette séquence n\'existe plus ou n\'est pas encore arrivée sur cet appareil.</p><p style="text-align:center"><a class="btn" href="../">Retour à l\'accueil</a></p>'; return; }
   const m = C.evenement(x.evt), v = C.video(x.evt) || {}, url = x.url || v.url || "", p = C.profil();
