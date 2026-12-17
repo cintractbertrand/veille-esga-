@@ -210,6 +210,27 @@
     });
     // Toutes les rencontres à venir (deux matchs le même week-end, un plateau…), pas seulement la prochaine
     matchsVenir(moi.equipe).forEach(depuisClubMatch);
+    depuisClubVideos();
+  }
+  // Séquences vidéo envoyées depuis la console (feuille de match, Monteur, moments Veo) : un message par envoi groupé,
+  // dans les Annonces pour toute l'équipe, sinon dans la conversation privée coach ↔ famille de chaque joueuse
+  function depuisClubVideos() {
+    const deja = new Set(etat.videos = etat.videos || []), recent = Date.now() - 3 * 86400e3, groupes = {};
+    CLUB.envois({ equipe: moi.equipe }).filter((x) => !deja.has(x.id)).forEach((x) => {
+      etat.videos.push(x.id); if (new Date(x.date) < recent) return;
+      const k = (x.lot || x.id) + "|" + JSON.stringify(x.a); (groupes[k] = groupes[k] || []).push(x);
+    });
+    Object.values(groupes).forEach((g) => {
+      const x = g[g.length - 1], m = CLUB.evenement(x.evt), quoi = g.length > 1 ? `🎬 ${g.length} moments vidéo` : `🎬 Nouvelle vidéo « ${x.nom || "Séquence"} »`;
+      const du = m ? ` du match ${titreMatch(versMatch(m))}` : "", fin = " À regarder dans « Mes vidéos », sur l'accueil du site.";
+      const msg = (conv, pour) => etat.messages.push({ id: uid(), conv, auteur: "coach", date: x.date, type: "texte", signe: x.de || undefined, texte: `${quoi}${du}${pour}`.replace(/\.?$/, ".") + fin });
+      if (x.a === "equipe") return msg("annonces", " pour toute l'équipe");
+      x.a.map(idMsg).filter(Boolean).forEach((j) => {
+        let c = etat.convs.find((y) => y.type === "perso" && y.membres.includes("coach") && y.membres.includes("p-" + j) && y.membres.length === 2);
+        if (!c) { c = { id: "c-perso-" + j, type: "perso", membres: ["coach", "p-" + j], creePar: "coach", date: x.date }; etat.convs.push(c); }
+        msg(c.id, ` pour ${joueur(j).nom}`);
+      });
+    });
   }
   function depuisClubMatch(m) {
     const cv = CLUB.convocation(m.id), cs = CLUB.sondage(m.id), prim = primaire(m.id) === m.id;

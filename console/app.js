@@ -350,7 +350,24 @@
     return `<section class="bande-matchs"><h2>⚽ Mes matchs <a class="plus" href="#convocations">Tous les matchs de la saison ›</a></h2>${l.length ? `<div class="tm-liste">${l.join("")}</div>` : '<p class="discret petit">Aucun match dans les 2 prochains mois.</p>'}</section>`;
   }
   /* ---------- vidéos : séquences envoyées aux joueurs ---------- */
-  const mmss = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
+  const mmss = (t) => { const h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, s2 = String(Math.floor(t % 60)).padStart(2, "0"); return h ? `${h}:${String(m).padStart(2, "0")}:${s2}` : `${m}:${s2}`; };
+  /* ---------- moments Veo : les clips exportés de Veo (zip « highlights ») deviennent des séquences du match ----------
+     Nom d'un clip Veo : « 04 001648_-_Goal.mp4 » = n° 4, à 0:16:48 de l'enregistrement, but. On ne lit que les noms : rien n'est envoyé en ligne. */
+  const TYPES_VEO = { Goal: "But", Shot_on_goal: "Tir", Shot: "Tir", Corner: "Corner", Free_kick: "Coup franc", Penalty: "Penalty", Save: "Arrêt", Kick_off: "Coup d'envoi" };
+  let veoClips = [];
+  function lireClipVeo(nom) {
+    const m = String(nom).match(/^(\d+)\s+(\d{2})(\d{2})(\d{2})_-_(.+?)\.(mp4|mov|m4v)$/i); if (!m) return null;
+    const t = (+m[2]) * 3600 + (+m[3]) * 60 + (+m[4]);
+    return { n: +m[1], t, type: TYPES_VEO[m[5]] || m[5].replace(/_/g, " ") };
+  }
+  // Lien Veo ouvert au bon moment (match public). Veo ajoute le moment au lien copié : on le remplace par celui du clip.
+  const lienVeo = (url, t) => { if (!/veo\.co/i.test(url)) return url; try { const u = new URL(url); if (u.searchParams.has("t")) u.searchParams.set("t", Math.max(0, Math.floor(t))); return u.toString(); } catch (e) { return url; } };
+  function listeVeo() {
+    if (!veoClips.length) return '<p class="aide">Aucun clip Veo reconnu. Choisissez les fichiers .mp4 du zip exporté depuis Veo.</p>';
+    const nb = (ty) => veoClips.filter((c) => c.type === ty).length, types = [...new Set(veoClips.map((c) => c.type))];
+    return `<p class="aide">${veoClips.length} clips : ${types.map((ty) => `${nb(ty)} ${ty.toLowerCase()}${nb(ty) > 1 ? "s" : ""}`).join(", ")}. Décochez ceux à ne pas envoyer.</p>
+      <div class="cases veo-clips">${veoClips.map((c, i) => `<label><input type="checkbox" name="clip" value="${i}" checked> ${String(c.n).padStart(2, "0")} · ${mmss(c.t)} · ${c.type === "But" ? "⚽ " : ""}${esc(c.type)}</label>`).join("")}</div>`;
+  }
   const secondes = (v) => { const m = String(v || "").trim().match(/^(?:(\d+):)?(\d+(?:[.,]\d+)?)$/); return m ? (+(m[1] || 0)) * 60 + parseFloat(m[2].replace(",", ".")) : NaN; };
   const destEnvoi = (x) => x.a === "equipe" ? "Toute l'équipe" : x.a.map((id) => (C.personne(id) || {}).prenom).filter(Boolean).join(", ");
   function ligneEnvoi(x, jid) {
@@ -370,7 +387,16 @@
           <label>Message du coach<textarea name="note" placeholder="Ce qu'il faut regarder…"></textarea></label>
           <fieldset><legend>Pour qui ?</legend><label class="tout"><input type="radio" name="pour" value="equipe" checked> Toute l'équipe</label><label class="tout"><input type="radio" name="pour" value="choix"> Seulement :</label>
             <div class="cases joueurs-envoi">${js.map((p) => `<label><input type="checkbox" name="j" value="${esc(p.id)}"> ${p.numero ? p.numero + " " : ""}${esc(p.prenom)}</label>`).join("")}</div></fieldset>
-          <div class="pied"><button class="btn prim">Envoyer</button></div></form></details>` : '<p class="aide">Reliez la vidéo pour envoyer des séquences aux joueurs. Depuis le Monteur vidéo, le bouton « Partager » d\'une séquence fait la même chose.</p>'}
+          <div class="pied"><button class="btn prim">Envoyer</button></div></form></details>
+        <details class="envoyer"><summary class="btn">🎥 Importer des moments Veo</summary>
+        <form class="form" id="fVeo" data-id="${esc(e.id)}">
+          <p class="aide">Dans Veo, exportez les temps forts (fichier zip), dézippez-le, puis choisissez ici tous les fichiers .mp4. Seuls leurs noms sont lus : les vidéos restent sur votre ordinateur, chaque moment renvoie au lien Veo du match.</p>
+          <label>Clips Veo (.mp4)<input type="file" name="veoFichiers" accept=".mp4,.mov,.m4v,video/*" multiple></label>
+          <div id="veoListe"></div>
+          <label>Message du coach<textarea name="note" placeholder="ex. Regarde tes appels avant chaque tir."></textarea></label>
+          <fieldset><legend>Pour qui ?</legend><label class="tout"><input type="radio" name="pour" value="choix" checked> Seulement :</label><label class="tout"><input type="radio" name="pour" value="equipe"> Toute l'équipe</label>
+            <div class="cases joueurs-envoi">${js.map((p) => `<label><input type="checkbox" name="j" value="${esc(p.id)}"> ${p.numero ? p.numero + " " : ""}${esc(p.prenom)}</label>`).join("")}</div></fieldset>
+          <div class="pied"><button class="btn prim">Envoyer les moments</button></div></form></details>` : '<p class="aide">Reliez la vidéo pour envoyer des séquences aux joueurs. Depuis le Monteur vidéo, le bouton « Partager » d\'une séquence fait la même chose.</p>'}
       ${env.length ? `<h3>Séquences envoyées</h3><ul class="envois">${env.map((x) => ligneEnvoi(x)).join("")}</ul>` : ""}</section>`;
   }
   /* ---------- matchs à préparer : le coach lance le sondage (10 jours avant au plus tôt), avec un rappel ---------- */
@@ -1219,6 +1245,7 @@
     if (t.id === "fLicence") { filtres.licence = t.value; return rendre(true); }
     if (t.id === "fCertif") { filtres.certif = t.value; return rendre(true); }
     if (t.id === "calEquipe") { cal.equipe = t.value; return rendre(true); }
+    if (t.name === "veoFichiers") { veoClips = [...t.files].map((f) => lireClipVeo(f.name)).filter(Boolean).sort((a, b) => a.n - b.n); const z = $("#veoListe"); if (z) z.innerHTML = listeVeo(); return; }
     if (t.id === "fichierJSON") { const f = t.files[0]; t.value = ""; if (!f) return; f.text().then((txt) => { try { C.importer(txt); toast("Données restaurées."); } catch (e) { toast("Fichier non reconnu."); } }); }
   });
   document.addEventListener("submit", (ev) => {
@@ -1247,6 +1274,17 @@
       const s = moiStaff();
       C.envoyerSequence({ evt: e.id, equipe: e.equipe, a, debut, fin, nom: d.get("nom").trim(), note: d.get("note").trim(), genre: d.get("genre") || null, de: s ? C.nomComplet(s) : "Le coach" });
       toast(a === "equipe" ? "Séquence envoyée à toute l'équipe." : `Séquence envoyée à ${a.length > 1 ? a.length + " joueurs" : (C.personne(a[0]) || {}).prenom}.`); return;
+    }
+    if (f.id === "fVeo") {
+      const d = new FormData(f), e = C.evenement(f.dataset.id), v = C.video(e.id) || {}, clips = d.getAll("clip").map((i) => veoClips[+i]).filter(Boolean);
+      if (!clips.length) return toast("Choisissez les clips Veo (fichiers .mp4 du zip).");
+      const a = d.get("pour") === "choix" ? d.getAll("j") : "equipe";
+      if (a !== "equipe" && !a.length) return toast("Cochez au moins une joueuse.");
+      const s = moiStaff(), de = s ? C.nomComplet(s) : "Le coach", lot = "veo-" + Date.now(), note = d.get("note").trim();
+      // Un clip Veo dure 25 s autour de l'action : on ouvre le match 10 s avant le moment indiqué
+      C.lot(() => clips.slice().reverse().forEach((c) => { const debut = Math.max(0, c.t - 10); C.envoyerSequence({ evt: e.id, equipe: e.equipe, a, debut, fin: c.t + 15, nom: `${c.type} · ${mmss(c.t)}`, note, genre: c.type === "But" ? "bien" : null, de, url: lienVeo(v.url || "", debut), source: "veo", lot }); }));
+      veoClips = []; rendre(true);
+      return toast(`${clips.length} moment${clips.length > 1 ? "s" : ""} envoyé${clips.length > 1 ? "s" : ""} ${a === "equipe" ? "à toute l'équipe" : "à " + a.map((id) => (C.personne(id) || {}).prenom).join(", ")}.`);
     }
     if (f.id === "fClub") { const d = new FormData(f); C.majClub({ nom: d.get("nom").trim(), numero: d.get("numero").trim(), ville: d.get("ville").trim(), email: d.get("email").trim(), lieux: d.get("lieux").split("\n").map((x) => x.trim()).filter(Boolean) }); return toast("Réglages enregistrés."); }
     if (surSoumission && f.closest("#tiroir")) surSoumission(f);

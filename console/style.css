@@ -426,7 +426,9 @@ details.envoyer > summary { list-style: none; display: inline-flex; }
 details.envoyer > summary::-webkit-details-marker { display: none; }
 details.envoyer[open] > summary { margin-bottom: 10px; }
 .joueurs-envoi { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 4px; margin-top: 6px; }
-fieldset label.tout { display: inline-flex; gap: 6px; margin-right: 14px; font-weight: 600; }
+fieldset label.tout { display: inline-flex; flex-direction: row; align-items: center; gap: 6px; margin-right: 14px; font-weight: 600; }
+fieldset label.tout input { width: auto; }
+.veo-clips { max-height: 260px; overflow: auto; }
 .envois { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .envoi { display: flex; gap: 10px; align-items: center; }
 .envoi .q { flex: 1; min-width: 0; display: flex; flex-direction: column; }
