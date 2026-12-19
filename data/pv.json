@@ -4,8 +4,416 @@
     "nom_pv": "GENAS AZIEU E.S.",
     "numero": "523341"
   },
-  "mis_a_jour": "2026-11-27",
+  "mis_a_jour": "2026-12-19",
   "pvs": [
+    {
+      "numero": 770,
+      "date": "2026-12-17",
+      "url": "https://lyon-rhone.fff.fr/wp-content/uploads/sites/105/bsk-pdf-manager/a14f002feb34971c1bb9c2e4dd29e26b.pdf",
+      "pages": 77,
+      "resume": "Trêve des championnats : aucune sanction ni convocation nouvelle pour Genas. Il faut régler le relevé n°2 sur Footclubs avant le 4 janvier 2027. Ce week-end : coupe de Lyon et du Rhône Seniors contre Craponne le samedi 19 à 16h à Genas, et coupes U17 et U15 à l'extérieur. Deux amendes FMI (20 € chacune) et une licence manquante (10 €). Prochain PV le 7 janvier.",
+      "items": [
+        {
+          "id": "770-1",
+          "categorie": "Club",
+          "commission": "Trésorerie",
+          "type": "tresorerie",
+          "gravite": "attention",
+          "titre": "Relevé n°2 à régler avant le 4 janvier 2027",
+          "detail": "Consulter le compte du club sur Footclubs et régler le montant indiqué au plus tard le 4 janvier 2027, sous peine de sanction. Pour les clubs au prélèvement automatique, le prélèvement aura lieu le 4 janvier (montant du compte au 15 décembre). Genas ne figure plus sur la liste des clubs en retard du relevé n°1.",
+          "echeances": [
+            {
+              "date": "2027-01-04",
+              "libelle": "Régler le relevé n°2 sur Footclubs"
+            }
+          ],
+          "page": 3
+        },
+        {
+          "id": "770-2",
+          "categorie": "Seniors",
+          "commission": "Coupes",
+          "type": "match",
+          "gravite": "info",
+          "titre": "Coupe de Lyon et du Rhône (32es) : Genas – Craponne à Genas",
+          "detail": "Match n°81890222 de la Coupe de Lyon et du Rhône Seniors, samedi 19 décembre à 16h au stade Edmond Pouzet 1 (le PV 769 annonçait dimanche 20 à 15h). Arbitre : M. Anis Ben Fekih Hassen.",
+          "match": {
+            "numero": "81890222",
+            "date": "2026-12-19",
+            "competition": "Coupe de Lyon et du Rhône Seniors",
+            "domicile": "GENAS AZIEU",
+            "exterieur": "CRAPONNE"
+          },
+          "echeances": [
+            {
+              "date": "2026-12-19",
+              "heure": "16:00",
+              "libelle": "Coupe LR Seniors : Genas – Craponne (stade Edmond Pouzet)"
+            }
+          ],
+          "page": 50
+        },
+        {
+          "id": "770-3",
+          "categorie": "U17",
+          "commission": "Coupes",
+          "type": "match",
+          "gravite": "info",
+          "titre": "Coupe de Lyon et du Rhône U17 : Villette d'Anthon – Genas",
+          "detail": "Match n°81652850, samedi 19 décembre à 15h30 au stade de la Revole 2 à Villette d'Anthon.",
+          "match": {
+            "numero": "81652850",
+            "date": "2026-12-19",
+            "competition": "Coupe de Lyon et du Rhône U17",
+            "domicile": "VILLETTE D'ANTHON",
+            "exterieur": "GENAS AZIEU"
+          },
+          "echeances": [
+            {
+              "date": "2026-12-19",
+              "heure": "15:30",
+              "libelle": "Coupe LR U17 : Villette d'Anthon – Genas"
+            }
+          ],
+          "page": 53
+        },
+        {
+          "id": "770-4",
+          "categorie": "U15",
+          "commission": "Coupes",
+          "type": "match",
+          "gravite": "info",
+          "titre": "Coupe de Lyon et du Rhône U15 : Ent. ASSM-USDM – Genas",
+          "detail": "Match n°81651109, samedi 19 décembre à 15h30 au stade municipal de Larajasse.",
+          "match": {
+            "numero": "81651109",
+            "date": "2026-12-19",
+            "competition": "Coupe de Lyon et du Rhône U15",
+            "domicile": "ENT. ASSM-USDM",
+            "exterieur": "GENAS AZIEU"
+          },
+          "echeances": [
+            {
+              "date": "2026-12-19",
+              "heure": "15:30",
+              "libelle": "Coupe LR U15 : Ent. ASSM-USDM – Genas (Larajasse)"
+            }
+          ],
+          "page": 57
+        },
+        {
+          "id": "770-5",
+          "categorie": "U11",
+          "commission": "Groupement Vallée du Rhône",
+          "type": "match",
+          "gravite": "info",
+          "titre": "U10/U11 : journée futsal extérieur le 19 décembre",
+          "detail": "Rappel des désignations du 19 décembre à 11h. U11 : Genas 1 à l'AS St Priest (avec Muroise 1, St Priest 4, Colombier 1), Genas 2 à Villette d'Anthon (avec Sud Lyonnais 1). U10 : Genas accueille le plateau E1 (Villette d'Anthon 2, Genas 2, Chaponnay 2) ; Genas 1 va au GS Chasse.",
+          "echeances": [
+            {
+              "date": "2026-12-19",
+              "heure": "11:00",
+              "libelle": "Plateau U10 futsal extérieur à Genas (E1)"
+            }
+          ],
+          "page": 43
+        },
+        {
+          "id": "770-6",
+          "categorie": "Club",
+          "commission": "Foot adapté",
+          "type": "info",
+          "gravite": "info",
+          "titre": "Journée finale du foot adapté à Genas le 13 mai",
+          "detail": "Dans le calendrier du foot adapté (centres, le jeudi), la journée finale est prévue à Genas le 13 mai 2027.",
+          "echeances": [
+            {
+              "date": "2027-05-13",
+              "libelle": "Journée finale foot adapté (centres) à Genas"
+            }
+          ],
+          "page": 25
+        },
+        {
+          "id": "770-7",
+          "categorie": "Club",
+          "commission": "Secrétariat",
+          "type": "info",
+          "gravite": "info",
+          "titre": "Fêtes : District fermé les 24, 25, 31 décembre et 1er janvier",
+          "detail": "Pas de PV pendant les fêtes, le prochain sortira le jeudi 7 janvier 2027. Les championnats du District sont en trêve (reprise D1F les 16 et 17 janvier, U13 le 6 février).",
+          "echeances": [
+            {
+              "date": "2027-01-07",
+              "libelle": "Prochain PV du District"
+            }
+          ],
+          "page": 1
+        },
+        {
+          "id": "770-8",
+          "categorie": "Club",
+          "commission": "Assemblée générale",
+          "type": "info",
+          "gravite": "info",
+          "titre": "Compte rendu de l'AG des clubs du 28 novembre (Jonage)",
+          "detail": "Document joint au PV (5 pages). Décisions : comptes approuvés, 20 000 € versés au fonds d'aide aux clubs (porté à 120 000 €), sanctions doublées pour les actes envers une arbitre ou une déléguée, et en cas de non-respect des consignes de préparation d'un match à risque. Aides aux clubs : complément carburant (20 % de l'aide fédérale), récompenses disciplinaires (400 € seniors D1 à D3, 300 € U20, 250 € U17, 200 € U15), bons de formation. Les clubs absents à l'AG perdent toutes les aides, et un justificatif signé est nécessaire pour les percevoir. Une permanence juridique gratuite est ouverte au District.",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "numero": 769,
+      "date": "2026-12-10",
+      "url": "https://lyon-rhone.fff.fr/wp-content/uploads/sites/105/bsk-pdf-manager/76d4c27bef43e5482dc6e3949316ed22.pdf",
+      "pages": 103,
+      "resume": "Les U18F de Genas (R1) jouent les 32es de la Coupe Nike contre Andrézieux-Bouthéon le 13 décembre. Le District attend toujours les feuilles du plateau U7 du 28 novembre : 20 € d'amende si elles n'arrivent pas avant le 15 décembre. Genas accueille deux plateaux U10 et un festi-foot U6 le 12 décembre ; tirage des coupes : Genas reçoit Craponne en Coupe de Lyon et du Rhône Seniors.",
+      "items": [
+        {
+          "id": "769-1",
+          "categorie": "U7",
+          "commission": "Groupement Vallée du Rhône",
+          "type": "observation",
+          "gravite": "urgent",
+          "titre": "Feuilles du plateau U7 du 28 novembre toujours manquantes",
+          "detail": "Le District n'a toujours pas reçu les feuilles du plateau U7 organisé à Genas le samedi 28 novembre. Sans elles d'ici le 15 décembre, amende de 20 €. (Le PV 770 ne le mentionne plus.)",
+          "echeances": [
+            {
+              "date": "2026-12-15",
+              "libelle": "Envoyer les feuilles du plateau U7 du 28/11 (sinon 20 €)"
+            }
+          ],
+          "page": 45
+        },
+        {
+          "id": "769-2",
+          "categorie": "U18F",
+          "commission": "Coupes",
+          "type": "match",
+          "gravite": "info",
+          "titre": "Coupe Nike U18F : Andrézieux-Bouthéon – Genas en 32es",
+          "detail": "Le District souhaite bonne chance aux U18F de Genas (R1) pour les 32es de finale de la Coupe Nike Féminine U18 contre Andrézieux-Bouthéon (R1), les 12 ou 13 décembre (date à vérifier sur le site de la FFF).",
+          "echeances": [
+            {
+              "date": "2026-12-13",
+              "libelle": "Coupe Nike U18F : Andrézieux-Bouthéon – Genas"
+            }
+          ],
+          "page": 3
+        },
+        {
+          "id": "769-3",
+          "categorie": "U11",
+          "commission": "Groupement Vallée du Rhône",
+          "type": "match",
+          "gravite": "info",
+          "titre": "U10/U11 : Genas accueille deux plateaux U10 le 12 décembre",
+          "detail": "Journée 5, samedi 12 décembre à 11h. U10 : Genas accueille le plateau E2 (Ternay 1, Genas 2, Éveil de Lyon 18) et le plateau E5 (Ozon 1, Genas 1, Éveil de Lyon 19). U11 : Genas 2 à Colombier-Satolas, Genas 1 à Mions (Mions 2 remplace Corbas comme site).",
+          "echeances": [
+            {
+              "date": "2026-12-12",
+              "heure": "11:00",
+              "libelle": "Deux plateaux U10 à Genas (E2 et E5)"
+            }
+          ],
+          "page": 44
+        },
+        {
+          "id": "769-4",
+          "categorie": "U7",
+          "commission": "Groupement Vallée du Rhône",
+          "type": "match",
+          "gravite": "info",
+          "titre": "U6/U7 : festi-foot U6 à Genas le 12 décembre",
+          "detail": "Samedi 12 décembre à 9h30. U6 : Genas accueille le festi-foot n°33 avec Genas (1), Colombier-Satolas (2), Pont de Chéruy (1) et Villette d'Anthon (2), qui remplace Frontonas. U7 : Genas (2) va au festi-foot de Pont de Chéruy (Val d'Amby forfait).",
+          "echeances": [
+            {
+              "date": "2026-12-12",
+              "heure": "09:30",
+              "libelle": "Festi-foot U6 à Genas (n°33)"
+            }
+          ],
+          "page": 46
+        },
+        {
+          "id": "769-5",
+          "categorie": "Seniors",
+          "commission": "Coupes",
+          "type": "match",
+          "gravite": "info",
+          "titre": "Coupe de Lyon et du Rhône Seniors : Genas reçoit Craponne",
+          "detail": "Tirage des 32es : Genas (R3) reçoit l'AS Craponne (R1), match n°81890222. Date confirmée par le PV 770 : samedi 19 décembre à 16h.",
+          "match": {
+            "numero": "81890222",
+            "date": "2026-12-19",
+            "competition": "Coupe de Lyon et du Rhône Seniors",
+            "domicile": "GENAS AZIEU",
+            "exterieur": "CRAPONNE"
+          },
+          "page": 75
+        },
+        {
+          "id": "769-6",
+          "categorie": "U13",
+          "commission": "Groupement Vallée du Rhône",
+          "type": "info",
+          "gravite": "info",
+          "titre": "U13 : reprise du championnat le 6 février",
+          "detail": "Les poules de la phase suivante seront faites pendant la trêve : prévenir rapidement la commission en cas de souhait particulier. Prochain tour de la Coupe Vallée du Rhône le 30 janvier.",
+          "page": 41
+        }
+      ]
+    },
+    {
+      "numero": 768,
+      "date": "2026-12-03",
+      "url": "https://lyon-rhone.fff.fr/wp-content/uploads/sites/105/bsk-pdf-manager/8edb373512cf8208fbdfef38313c7ea3.pdf",
+      "pages": 142,
+      "resume": "Les deux audiences de Discipline sont reportées au lundi 4 janvier 2027 : 18h pour l'affaire U15F à Montchat, 18h30 pour l'affaire Seniors F à Saint-Priest. Feuilles manquantes en foot d'animation : effectifs U8 du 21 novembre (avant le 7 décembre) et plateau U7 du 28 novembre. Le club a retiré une équipe U6 et une U7 ; trois amendes pour 41 €.",
+      "items": [
+        {
+          "id": "768-1",
+          "categorie": "U15F",
+          "commission": "Discipline",
+          "type": "discipline",
+          "gravite": "attention",
+          "titre": "Audience U15F (Montchat) reportée au 4 janvier 2027 à 18h",
+          "detail": "Nouvelle convocation, affaire COMP C04 (incidents après le match du 14 novembre). Sont convoqués pour Genas : le président M. Jean Luc Iascone (ou son représentant), l'éducateur M. Esteban Martinez Zubiaur, et les joueuses n°9 Luna Cucchi d'Angelo et n°10 Julia Jacob, mineures, avec leur représentant légal. Licence ou pièce d'identité obligatoire. Siège du District, 30 allée Pierre de Coubertin, Lyon 7e. Remplace l'audience du 21 décembre.",
+          "match": {
+            "numero": "79463810",
+            "date": "2026-11-14",
+            "competition": "U15F D1 Poule C",
+            "domicile": "MONTCHAT",
+            "exterieur": "GENAS AZIEU"
+          },
+          "echeances": [
+            {
+              "date": "2027-01-04",
+              "heure": "18:00",
+              "libelle": "Audience Discipline U15F (Montchat / Genas), siège du District"
+            }
+          ],
+          "page": 13
+        },
+        {
+          "id": "768-2",
+          "categorie": "Seniors F",
+          "commission": "Discipline",
+          "type": "discipline",
+          "gravite": "attention",
+          "titre": "Audience Seniors F (Saint-Priest) reportée au 4 janvier 2027 à 18h30",
+          "detail": "Nouvelle convocation, affaire INST i19 (incidents après le match du 8 novembre). Sont convoqués pour Genas : le président M. Jean Luc Iascone (ou son représentant), l'éducateur M. Yazid Kada Benekrouf, et les joueuses n°8 Elena Sulaka et n°11 Marine Bordas, présence obligatoire. Siège du District, Lyon 7e. Remplace l'audience du 21 décembre.",
+          "match": {
+            "numero": "55839388",
+            "date": "2026-11-08",
+            "competition": "Seniors F D1",
+            "domicile": "ST PRIEST",
+            "exterieur": "GENAS AZIEU"
+          },
+          "echeances": [
+            {
+              "date": "2027-01-04",
+              "heure": "18:30",
+              "libelle": "Audience Discipline Seniors F (St Priest / Genas), siège du District"
+            }
+          ],
+          "page": 14
+        },
+        {
+          "id": "768-3",
+          "categorie": "U9",
+          "commission": "Groupement Vallée du Rhône",
+          "type": "observation",
+          "gravite": "attention",
+          "titre": "U8 : feuilles d'effectifs du 21 novembre manquantes",
+          "detail": "Il manque les feuilles d'effectifs de Genas pour la journée U8 du 21 novembre. À envoyer par le FAL ou par mail avant le 7 décembre. Le FAL devient obligatoire pour les feuilles U8/U9. Genas est aussi site d'accueil U9 le 5 décembre.",
+          "echeances": [
+            {
+              "date": "2026-12-07",
+              "libelle": "Envoyer les feuilles d'effectifs U8 du 21/11 (FAL)"
+            }
+          ],
+          "page": 46
+        },
+        {
+          "id": "768-4",
+          "categorie": "U7",
+          "commission": "Groupement Vallée du Rhône",
+          "type": "observation",
+          "gravite": "attention",
+          "titre": "U7 : feuilles du plateau du 28 novembre non reçues",
+          "detail": "Le District n'a pas reçu les feuilles du plateau U7 organisé à Genas le 28 novembre : les envoyer au plus vite (le club accueillant les retourne sur le FAL sous 48 h).",
+          "page": 47
+        },
+        {
+          "id": "768-5",
+          "categorie": "U7",
+          "commission": "Groupement Vallée du Rhône",
+          "type": "inscription",
+          "gravite": "info",
+          "titre": "Retrait d'une équipe U6 et d'une équipe U7",
+          "detail": "Le District enregistre le retrait d'une équipe U6 et d'une équipe U7 de Genas. Il reste 2 équipes U7 et 1 équipe U6.",
+          "page": 46
+        },
+        {
+          "id": "768-6",
+          "categorie": "U13",
+          "commission": "Groupement Vallée du Rhône",
+          "type": "match",
+          "gravite": "info",
+          "titre": "U13 : Pont de Chéruy – Genas avancé au vendredi 4 décembre",
+          "detail": "Modifications du 5 décembre : Pont de Chéruy – Genas (poule B) se joue le vendredi 4 décembre à 18h30 ; Genas 2 – Mions 2 (poule C) et Genas 5 – Loire 2 (poule H) à 11h.",
+          "echeances": [
+            {
+              "date": "2026-12-04",
+              "heure": "18:30",
+              "libelle": "U13 : Pont de Chéruy – Genas"
+            }
+          ],
+          "page": 43
+        },
+        {
+          "id": "768-7",
+          "categorie": "U11",
+          "commission": "Groupement Vallée du Rhône",
+          "type": "match",
+          "gravite": "info",
+          "titre": "U10/U11 : plateaux du 5 décembre",
+          "detail": "Samedi 5 décembre. U11 : Genas 1 à Pont de Chéruy (stade Desvignes), Genas 2 à l'AS St Priest. U10 : Genas 2 à Manissieux (retrait de St Priest 5F), Genas 1 au GS Chasse.",
+          "page": 44
+        },
+        {
+          "id": "768-8",
+          "categorie": "Club",
+          "commission": "Secrétariat",
+          "type": "info",
+          "gravite": "info",
+          "titre": "Soirée des partenaires annulée, événement du 5 décembre",
+          "detail": "Le District note l'annulation de la soirée des partenaires du 26 novembre et sera représenté par M. Serge Gourdain, secrétaire général, à l'événement du club le 5 décembre à partir de 10h.",
+          "page": 3
+        },
+        {
+          "id": "768-9",
+          "categorie": "Seniors",
+          "commission": "PSEM",
+          "type": "observation",
+          "gravite": "info",
+          "titre": "Délégué surprise : Bron Grand Lyon 2 – Genas 2",
+          "detail": "Le match Seniors D3 poule E Bron Grand Lyon 2 – Genas 2 (28-29 novembre) faisait partie des rencontres observées par un délégué « surprise ».",
+          "page": 5
+        },
+        {
+          "id": "768-10",
+          "categorie": "Club",
+          "commission": "Trésorerie",
+          "type": "tresorerie",
+          "gravite": "info",
+          "titre": "Relevé n°1 : Genas n'est plus sur la liste des retards",
+          "detail": "Le club ne figure plus parmi les clubs non à jour du relevé n°1. Le dossier du PV 767 est réglé.",
+          "page": 4
+        }
+      ]
+    },
     {
       "numero": 767,
       "date": "2026-11-26",
@@ -20,7 +428,7 @@
           "type": "discipline",
           "gravite": "attention",
           "titre": "Convocation devant la Discipline : incidents après match à Montchat",
-          "detail": "Affaire COMP C04 (article 3.3.4.2.1 du RD FFF). Sont convoqués pour Genas : le président M. Jean Luc Iascone (ou son représentant), l'éducateur M. Esteban Martinez Zubiaur, et les joueuses n°9 Luna Cucchi d'Angelo et n°10 Julia Jacob, mineures, accompagnées de leur représentant légal. Chaque personne convoquée vient avec sa licence ou une pièce d'identité. Siège du District, 30 allée Pierre de Coubertin, Lyon 7e.",
+          "detail": "Affaire COMP C04 (article 3.3.4.2.1 du RD FFF). Sont convoqués pour Genas : le président M. Jean Luc Iascone (ou son représentant), l'éducateur M. Esteban Martinez Zubiaur, et les joueuses n°9 Luna Cucchi d'Angelo et n°10 Julia Jacob, mineures, accompagnées de leur représentant légal. Chaque personne convoquée vient avec sa licence ou une pièce d'identité. Siège du District, 30 allée Pierre de Coubertin, Lyon 7e. Audience reportée au 4 janvier 2027 (voir PV 768).",
           "match": {
             "numero": "79463810",
             "date": "2026-11-14",
@@ -28,13 +436,6 @@
             "domicile": "MONTCHAT",
             "exterieur": "GENAS AZIEU"
           },
-          "echeances": [
-            {
-              "date": "2026-12-21",
-              "heure": "18:00",
-              "libelle": "Audience Discipline U15F (Montchat / Genas), siège du District"
-            }
-          ],
           "page": 16
         },
         {
@@ -44,7 +445,7 @@
           "type": "discipline",
           "gravite": "attention",
           "titre": "Convocation devant la Discipline : incidents après match à Saint-Priest",
-          "detail": "Affaire INST i19, soumise à instruction (article 3.3.2 du RD). Sont convoqués pour Genas : le président M. Jean Luc Iascone (ou son représentant), l'éducateur M. Yazid Kada Benekrouf, et les joueuses n°8 Elena Sulaka et n°11 Marine Bordas, dont la présence est obligatoire. Siège du District, Lyon 7e.",
+          "detail": "Affaire INST i19, soumise à instruction (article 3.3.2 du RD). Sont convoqués pour Genas : le président M. Jean Luc Iascone (ou son représentant), l'éducateur M. Yazid Kada Benekrouf, et les joueuses n°8 Elena Sulaka et n°11 Marine Bordas, dont la présence est obligatoire. Siège du District, Lyon 7e. Audience reportée au 4 janvier 2027 (voir PV 768).",
           "match": {
             "numero": "55839388",
             "date": "2026-11-08",
@@ -52,13 +453,6 @@
             "domicile": "ST PRIEST",
             "exterieur": "GENAS AZIEU"
           },
-          "echeances": [
-            {
-              "date": "2026-12-21",
-              "heure": "19:00",
-              "libelle": "Audience Discipline Seniors F (St Priest / Genas), siège du District"
-            }
-          ],
           "page": 18
         },
         {
