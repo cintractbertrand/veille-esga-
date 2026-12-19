@@ -1,9 +1,8 @@
 name: Veille PV District – ES Genas Azieu
 
 on:
-  schedule:
-    # Chaque jeudi à 15h UTC = 16h Paris (hiver) / 17h Paris (été)
-    - cron: "0 15 * * 4"
+  # Lancement automatique du jeudi arrêté à la demande de Bertrand (19/12/2026).
+  # Le workflow reste lançable à la main depuis l'onglet Actions.
   workflow_dispatch:
 
 permissions:
